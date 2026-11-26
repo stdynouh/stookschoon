@@ -1,0 +1,7 @@
+body{background:#fff}
+.p-wrap{max-width:44rem;margin:0 auto;padding:2.5rem 1.25rem 5rem}
+.p-wrap h1{margin-top:2rem;font-size:clamp(2rem,5vw,3rem);letter-spacing:-.04em}
+.p-wrap h2{margin-top:2.25rem;font-size:1.3rem;letter-spacing:-.02em;scroll-margin-top:1rem}
+.p-wrap p,.p-wrap li{margin-top:.75rem;font-size:15px;line-height:1.7;color:var(--color-ink-2)}
+.p-wrap ul{list-style:disc;padding-left:1.2rem}
+.p-wrap a{text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}

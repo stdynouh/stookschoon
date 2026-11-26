@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Haarden, kachels en onderdelen in Waalwijk | Schoorsteenservice Global</title>
+  <meta name="description" content="Houtkachels, pelletkachels, haarden en onderdelen via Schoorsteenservice Global, ASPB-gecertificeerd, Waalwijk en omgeving. Neem contact op voor aanbod en prijzen." />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/png" href="flame.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="stylesheet" href="./assets/fonts.css" />
+  <link rel="stylesheet" href="./assets/index-BJk7lOAP.css" />
+  <link rel="stylesheet" href="./assets/assortiment.css?v=1" />
+</head>
+<body>
+  <header class="w-head">
+    <div class="w-wrap w-head-in">
+      <a href="./" class="w-brand"><img src="flame.png" alt="" /><span><b>Global</b><small>SCHOORSTEENSERVICE</small></span></a>
+      <a href="./" class="w-back">&larr; Terug naar de website</a>
+      <a href="tel:+31416441024" class="btn btn-dark btn-sm">Bellen</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="w-wrap w-intro">
+      <p class="eyebrow">Assortiment</p>
+      <h1>Haarden, kachels en onderdelen.</h1>
+      <p>Haarden, kachels en onderdelen zijn bij ons verkrijgbaar. Bestellen gaat niet via de website: neem contact met ons op. Wij vertellen u het actuele aanbod en de prijs, en kunnen ook adviseren over aansluiten.</p>
+    </section>
+
+    <!-- Zonder productlijst: overzicht per soort -->
+    <section class="w-wrap" id="groups" hidden>
+      <ul class="w-grid w-grid-4" id="group-grid"></ul>
+    </section>
+
+    <!-- Met productlijst: zoeken en filteren -->
+    <section class="w-wrap" id="catalog" hidden>
+      <div class="w-tools">
+        <div class="w-cats" id="cats" role="group" aria-label="Categorie"></div>
+        <label class="w-search"><span class="sr-only">Zoek in het assortiment</span><input id="q" type="search" placeholder="Zoek een product&hellip;" /></label>
+      </div>
+      <p class="w-total" id="total" aria-live="polite"></p>
+      <ul class="w-grid" id="grid"></ul>
+      <div class="w-empty" id="empty" hidden>
+        <p><b>Niets gevonden.</b></p>
+        <p>Zoekt u iets bepaalds? Bel ons gerust op <a href="tel:+31416441024">0416 - 44 10 24</a>.</p>
+      </div>
+    </section>
+
+    <section class="w-wrap w-steps">
+      <h2>Zo werkt het</h2>
+      <ol>
+        <li><b>Neem contact op</b><span>Bel ons of stel uw vraag via het formulier.</span></li>
+        <li><b>Persoonlijk advies</b><span>Wij bespreken wat past bij uw woning en rookkanaal, en wat het kost.</span></li>
+        <li><b>Wij regelen het</b><span>Kiest u iets uit, dan regelen wij de bestelling met de leverancier. Aansluiten kan er meteen bij.</span></li>
+      </ol>
+      <div class="w-cta">
+        <button type="button" class="btn btn-primary btn-lg" data-ask="">Stel uw vraag</button>
+        <a class="btn btn-light btn-lg" href="tel:+31416441024">0416 - 44 10 24</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="w-foot">
+    <div class="w-wrap">
+      <span id="company">&copy; 2026 Schoorsteenservice Global &middot; ASPB-gecertificeerd</span>
+      <span><a href="tel:+31416441024">0416 - 44 10 24</a> &middot; <a href="mailto:schoorsteenserviceglobal@gmail.com">schoorsteenserviceglobal@gmail.com</a> &middot; <a href="privacy.html">Privacybeleid</a></span>
+    </div>
+  </footer>
+
+  <dialog class="w-dialog" id="ask" aria-labelledby="ask-title">
+    <div class="w-dialog-head">
+      <h2 id="ask-title">Stel uw vraag</h2>
+      <button type="button" class="w-close" id="close-ask" aria-label="Sluiten">&times;</button>
+    </div>
+    <form id="ask-form" novalidate>
+      <input name="bot-field" class="w-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <label>Naam<input name="naam" autocomplete="name" /></label>
+      <label>E-mail<input name="email" type="email" autocomplete="email" /></label>
+      <label>Telefoon<input name="telefoon" type="tel" autocomplete="tel" /></label>
+      <label>Uw vraag<textarea name="vraag" rows="4"></textarea></label>
+      <p class="w-muted">Wij gebruiken uw gegevens alleen om uw vraag te beantwoorden. Zie ons <a href="privacy.html">privacybeleid</a>.</p>
+      <p class="w-error" id="error" role="alert" hidden></p>
+      <button type="submit" class="btn btn-primary btn-lg">Versturen</button>
+      <p class="w-muted" id="done" role="status" hidden></p>
+      <a class="btn btn-light" id="done-mail" hidden>E-mail openen</a>
+    </form>
+  </dialog>
+
+  <form name="productvraag" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="subject" /><input name="bot-field" /><input name="naam" /><input name="email" /><input name="telefoon" /><input name="product" /><input name="vraag" /></form>
+
+  <script src="./assets/config.js?v=1"></script>
+  <script src="./assets/send.js?v=1"></script>
+  <script src="./assets/products.js?v=3"></script>
+  <script src="./assets/assortiment.js?v=1"></script>
+</body>
+</html>
