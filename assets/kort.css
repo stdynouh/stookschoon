@@ -1,0 +1,8 @@
+/* Gemaakt met tools/make_kort.py */
+html[data-k="kort"] main>section:not(#top):not(#diensten):not(:nth-child(2)){display:none!important}
+html[data-k="kort-dakwerk"] main>section:not(#dakwerk){display:none!important}
+html[data-k="kort-haarden"] main>section:not(#haarden){display:none!important}
+html[data-k="kort-over-ons"] main>section:not(#waarom):not(#duurzaam){display:none!important}
+html[data-k="kort-tarieven"] main>section:not(#tarieven){display:none!important}
+html[data-k="kort-vragen"] main>section:not(#vragen){display:none!important}
+html[data-k="kort-contact"] main>section:not(#contact){display:none!important}
