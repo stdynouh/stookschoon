@@ -37,3 +37,8 @@
 }
 .x-hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
 .x-center{justify-content:center}
+
+/* Soepel scrollen op telefoons: geen waas-effect over scrollende inhoud (de balken zijn al bijna wit),
+   en de draaiende afbeeldingen pauzeren zodra ze niet in beeld zijn (zie perf.js). */
+.backdrop-blur { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html.ssg-away [class*="tgh-t-"] { animation-play-state: paused !important; }
