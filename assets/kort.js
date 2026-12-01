@@ -1,10 +1,9 @@
 // Korte versie: elk onderdeel staat op een eigen pagina. Links naar een onderdeel dat op een andere pagina staat gaan daarheen.
 (function () {
   var MAP = {
-    top: "kort.html", diensten: "kort.html#diensten",
-    dakwerk: "kort-dakwerk.html", haarden: "kort-haarden.html",
-    waarom: "kort-over-ons.html", duurzaam: "kort-over-ons.html#duurzaam",
-    tarieven: "kort-tarieven.html", vragen: "kort-vragen.html", contact: "kort-contact.html",
+    top: "kort.html", diensten: "kort.html#diensten", dakwerk: "kort.html#dakwerk", haarden: "kort.html#haarden",
+    tarieven: "kort.html#tarieven", contact: "kort.html#contact",
+    waarom: "kort-over-ons.html", duurzaam: "kort-over-ons.html#duurzaam", vragen: "kort-vragen.html",
   };
   function route(href) {
     var id = (href || "").replace(/^#/, "");
