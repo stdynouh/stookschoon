@@ -34,7 +34,7 @@ dist = root / "dist"
 if dist.exists():
     shutil.rmtree(dist)
 dist.mkdir()
-for name in ["index.html", "assortiment.html", "privacy.html", "404.html", "aspb-logo.jpg", "flame.png", "logo.png"]:
+for name in ["index.html", "assortiment.html", "privacy.html", "404.html", "aspb-logo.jpg", "flame.png", "logo.png", "favicon.ico"]:
     shutil.copy2(root / name, dist / name)
 for name in ["assets", "photo", "fonts"]:
     shutil.copytree(root / name, dist / name)

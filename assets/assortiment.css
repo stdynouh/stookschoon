@@ -1,7 +1,7 @@
 /* Assortimentpagina; kleuren en knoppen komen uit de hoofdstylesheet */
 body{background:#fff}
 [hidden]{display:none!important}
-.w-wrap{max-width:1200px;margin:0 auto;padding:0 1.25rem}
+.w-wrap{max-width:1200px;margin:0 auto;padding-left:1.25rem;padding-right:1.25rem}
 .w-head{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--color-line)}
 .w-head-in{display:flex;align-items:center;gap:1rem;height:4rem}
 .w-brand{display:flex;align-items:center;gap:.55rem;margin-right:auto}
@@ -53,7 +53,7 @@ body{background:#fff}
 .w-muted{margin-top:1rem;font-size:13px;line-height:1.55;color:var(--color-muted)}
 .w-error{font-size:13px;color:var(--color-red-600)}
 @media (min-width:768px){
-  .w-wrap{padding:0 2rem}
+  .w-wrap{padding-left:2rem;padding-right:2rem}
   .w-back{display:block}
   .w-tools{flex-direction:row;align-items:center;justify-content:space-between}
   .w-search{width:18rem}

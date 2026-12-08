@@ -42,3 +42,26 @@
    en de draaiende afbeeldingen pauzeren zodra ze niet in beeld zijn (zie perf.js). */
 .backdrop-blur { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 html.ssg-away [class*="tgh-t-"] { animation-play-state: paused !important; }
+
+/* Afwerking */
+a[data-slot="button"]{background:rgba(255,255,255,.94)!important;border-radius:999px}
+a[data-slot="button"]>span[aria-hidden]:first-child{box-shadow:0 4px 16px rgba(12,26,20,.16),inset 0 0 0 1px rgba(12,26,20,.08)!important}
+.ssg-rep{left:1rem!important;right:1rem!important;bottom:1rem!important;border-bottom-width:1px!important}
+.ssg-mark{margin-bottom:0!important;padding-bottom:.08em}
+.ssg-mail span{min-width:0;overflow-wrap:anywhere}
+.x-tag{white-space:nowrap}
+.x-card-foot{flex-wrap:wrap;row-gap:.5rem}
+@media (min-width:768px){ .x-cards{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (min-width:768px) and (max-width:1023px){ .x-card{padding:1.25rem} }
+@media (min-width:1024px) and (max-width:1279px){ .ssg-mail{font-size:13px} footer>div>div.grid{grid-template-columns:1fr 2.4fr} footer nav[aria-label="Footer"]{gap:1.5rem} }
+.btn svg, main svg.lucide{flex-shrink:0}
+@media (max-width:639px){ #contact button.relative[aria-pressed]{padding-right:2.5rem} }
+@media (max-width:359px){
+  .ssg-rep{left:.5rem!important;right:.5rem!important;bottom:.5rem!important}
+  .ssg-rep>div:first-child{gap:.5rem;padding-left:.75rem;padding-right:.75rem}
+  .ssg-rep>div:first-child>div{gap:.5rem}
+  div:has(>.ssg-rep){min-height:235px}
+}
+/* Balken volledig dicht, zodat er geen tekst doorheen schemert */
+header[class*="bg-white/95"], [class*="bg-white/95"]:not([class*="md:bg-transparent"]){background-color:#fff!important}
+@media (max-width:767px){ [class*="bg-white/95"]{background-color:#fff!important} }

@@ -5,3 +5,5 @@ body{background:#fff}
 .p-wrap p,.p-wrap li{margin-top:.75rem;font-size:15px;line-height:1.7;color:var(--color-ink-2)}
 .p-wrap ul{list-style:disc;padding-left:1.2rem}
 .p-wrap a{text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+
+.p-wrap a[href^="tel:"]{white-space:nowrap}
