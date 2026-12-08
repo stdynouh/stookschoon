@@ -3,6 +3,9 @@
 Gebruik:
     python tools/golive.py --domain https://www.voorbeeld.nl --kvk 12345678 [--btw NL...B01] [--adres "Straat 1, 5141 AA Waalwijk"]
 
+De korte versie wordt de website: kort.html is de startpagina, met daarnaast over-ons.html en vragen.html.
+(De lange versie, index.html in de bronmap, gaat niet mee.)
+
 De map met de bronbestanden blijft een niet-vindbare voorvertoning. Het resultaat staat in dist/ en dist.zip:
 - vindbaar voor zoekmachines (noindex verwijderd, canonical, sitemap en robots.txt)
 - formulieren worden verstuurd via Netlify Forms
@@ -34,12 +37,27 @@ dist = root / "dist"
 if dist.exists():
     shutil.rmtree(dist)
 dist.mkdir()
-for name in ["index.html", "assortiment.html", "privacy.html", "404.html", "aspb-logo.jpg", "flame.png", "logo.png", "favicon.ico"]:
+for name in ["assortiment.html", "privacy.html", "404.html", "aspb-logo.jpg", "flame.png", "logo.png", "favicon.ico"]:
     shutil.copy2(root / name, dist / name)
 for name in ["assets", "photo", "fonts"]:
     shutil.copytree(root / name, dist / name)
 
-pages = {"index.html": "/", "assortiment.html": "/assortiment.html", "privacy.html": "/privacy.html"}
+# Korte versie als website; bestandsnamen zonder "kort".
+names = {"kort.html": "index.html", "kort-over-ons.html": "over-ons.html", "kort-vragen.html": "vragen.html"}
+for src, dst in names.items():
+    page = (root / src).read_text(encoding="utf-8")
+    if "kort.js?v=" not in page:
+        sys.exit(f"{src} is niet bijgewerkt: draai eerst python tools/make_kort.py")
+    page = re.sub(r"kort\.js\?v=\d+", "kort.js?v=live", page)
+    (dist / dst).write_text(page, encoding="utf-8")
+js = (dist / "assets" / "kort.js").read_text(encoding="utf-8")
+for old, new in [('"kort.html"', '"./"'), ("kort.html#", "./#"), ("kort-over-ons.html", "over-ons.html"), ("kort-vragen.html", "vragen.html")]:
+    if old not in js:
+        sys.exit(f"{old} niet gevonden in kort.js")
+    js = js.replace(old, new)
+(dist / "assets" / "kort.js").write_text(js, encoding="utf-8")
+
+pages = {"index.html": "/", "over-ons.html": "/over-ons.html", "vragen.html": "/vragen.html", "assortiment.html": "/assortiment.html", "privacy.html": "/privacy.html"}
 for name, url in pages.items():
     page = (dist / name).read_text(encoding="utf-8")
     extra = f'<link rel="canonical" href="{domain}{url}" />'
@@ -62,14 +80,18 @@ config = {"forms": "netlify", "kvk": args.kvk, "btw": args.btw, "adres": args.ad
 # Oude adressen van de vorige Shopify-site doorsturen, zodat bestaande links blijven werken.
 redirects = {
     "/pages/contact": "/#contact",
-    "/pages/over-ons-1": "/#waarom",
-    "/pages/duurzaamheid": "/#duurzaam",
+    "/pages/over-ons-1": "/over-ons.html",
+    "/pages/duurzaamheid": "/over-ons.html#duurzaam",
     "/pages/tarieven": "/#tarieven",
     "/policies/privacy-policy": "/privacy.html",
     "/collections/*": "/assortiment.html",
     "/cart": "/assortiment.html",
     "/webshop.html": "/assortiment.html",
     "/blogs/*": "/",
+    "/kort": "/",
+    "/kort.html": "/",
+    "/kort-over-ons.html": "/over-ons.html",
+    "/kort-vragen.html": "/vragen.html",
 }
 (dist / "_redirects").write_text("".join(f"{old}  {new}  301\n" for old, new in redirects.items()), encoding="utf-8")
 
