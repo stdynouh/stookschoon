@@ -62,8 +62,9 @@ for name, url in pages.items():
     page = (dist / name).read_text(encoding="utf-8")
     extra = f'<link rel="canonical" href="{domain}{url}" />'
     if name == "index.html":
-        extra += (f'\n    <meta property="og:url" content="{domain}/" />'
-                  f'\n    <meta property="og:image" content="{domain}/photo/h-kachel.webp" />')
+        extra += f'
+    page = page.replace("https://schoorsteenserviceglobal.netlify.app/assets/share.jpg", f"{domain}/assets/share.jpg")
+    <meta property="og:url" content="{domain}/" />'
     page, n = re.subn(r'<meta name="robots" content="noindex, nofollow" />', lambda m: extra, page)
     if n != 1:
         sys.exit(f"noindex-regel niet gevonden in {name}")
